@@ -57,6 +57,8 @@ Internships
 
 Service and leadership
 ======
+* **Senior Area Chair** — AAAI.
+* **Area Chair** — ICLR, ICML.
 * **(Meta) Reviewer** — ECCV, NeurIPS, AAAI, ICLR.
 * **Co-chair**, Machine Learning and Data Science Symposium, QCRI — 2024.
 * **Judge**, The National Scientific Research and Innovation Week, Qatar — 2023.
