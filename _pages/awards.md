@@ -18,6 +18,7 @@ Grants
 
 Honors & Awards
 ======
+* **[SHE LEADS Award](https://www.linkedin.com/posts/cysec-global_cysecqatar2026-cysecglobal-sheleads-activity-7501580779676778496-C_pk)** — CYSEC Global, Qatar, 2026. A Qatar-focused award presented at an international conference, recognizing women's contributions to advancing technology.
 * **HBKU Reyada Reward** — Entrepreneurship program, 2024.
 * **Travel grant**, ECE Department, UIUC — to attend NeurIPS 2017.
 * **CompGen Fellowship**, UIUC — 2015–2016.
