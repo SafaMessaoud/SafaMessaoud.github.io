@@ -93,6 +93,16 @@ A selection of **recent and ongoing** projects. Click a card for more details.
 </style>
 
 {% assign sorted_projects = site.projects | sort: 'order' %}
+{% assign active_projects = "" | split: "" %}
+{% assign completed_projects = "" | split: "" %}
+{% for project in sorted_projects %}
+  {% if project.status == "Completed" %}
+    {% assign completed_projects = completed_projects | push: project %}
+  {% else %}
+    {% assign active_projects = active_projects | push: project %}
+  {% endif %}
+{% endfor %}
+{% assign sorted_projects = active_projects | concat: completed_projects %}
 
 <div class="project-grid">
 {% for project in sorted_projects %}
