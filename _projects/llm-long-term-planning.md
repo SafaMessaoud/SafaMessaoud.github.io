@@ -2,7 +2,7 @@
 title: "Long-horizon Planning with LLMs"
 permalink: /projects/llm-long-term-planning/
 excerpt: "Equipping LLMs with the ability to reason over long horizons beyond a single step generation."
-image: /images/projects/topas-architecture.png
+image: /images/projects/topas-architecture-card.png
 status: "Ongoing"
 order: 2
 ---
