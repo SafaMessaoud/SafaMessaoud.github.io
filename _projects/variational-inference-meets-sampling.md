@@ -4,7 +4,7 @@ permalink: /projects/variational-inference-meets-sampling/
 excerpt: "Bridging variational inference and sampling-based methods for scalable, multi-modal posterior approximation."
 image: /images/projects/vi-taxonomy.png
 external_url: "https://safamessaoud.github.io/met_svgd_website/"
-status: "Ongoing"
+status: "Completed"
 order: 1
 ---
 
