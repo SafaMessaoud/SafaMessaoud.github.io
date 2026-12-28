@@ -36,4 +36,4 @@ Experiments on **psychotherapy** and **persuasive dialogue** benchmarks show tha
 Reference
 ======
 
-Saif Daoud, Mohamed Khelifi, Istabrak Abbes, Leena Babiker, Sami Ouanes, Mohammad Raza, **Safa Messaoud**. "From Textbooks to Proactive Agentic Systems: Scaling Long-Horizon Planning via Automated Agentic System Construction." *Under submission.*
+Mohamed Khelifi, Saif Daoud, Leena Babiker, Sami Ouanes, Mohammad Raza, **Safa Messaoud**. "From Textbooks to Proactive Agentic Systems: Scaling Long-Horizon Planning via Automated Agentic System Construction." *ICLR 2027.* Also selected as a **spotlight** at the **REALM workshop (EMNLP 2026)**.
