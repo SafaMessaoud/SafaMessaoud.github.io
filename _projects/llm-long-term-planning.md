@@ -29,8 +29,8 @@ order: 2
 
 <figure class="topas-fig">
   <img src="{{ '/images/projects/topas-architecture.png' | relative_url }}"
-       alt="TOPAS architecture: textbooks and unlabeled data feed the TOPAS framework, which builds a proactive agentic system comprising a hierarchical planner, a graph-based memory, a dialog LLM, and a user simulator.">
-  <figcaption>TOPAS builds a structured agentic system for long-horizon dialogue planning from intervention-oriented domain textbooks.</figcaption>
+       alt="Overview of TOPAS. Textbooks and unlabeled expert dialogues feed the TOPAS framework, which (i) extracts an agentic system structure, (ii) self-annotates dialogues, and (iii) trains the planner and memory-retrieval policies with offline RL. The right panel shows one turn of inference: hierarchical planner picks an option and a micro-action, a frozen dialogue LLM realizes the utterance, memory retrieves and updates on a textbook-grounded ontology, and a user simulator responds.">
+  <figcaption>Overview of TOPAS: textbooks and unlabeled expert dialogues are turned into a proactive agentic system — a hierarchical planner, a knowledge-graph memory, and a user simulator — around a frozen dialogue LLM.</figcaption>
 </figure>
 
 <div class="topas-actions">
@@ -44,7 +44,13 @@ TOPAS: Textbooks to Proactive Agentic Systems
 
 Modern LLMs are excellent at generating locally coherent replies, but they remain fundamentally **reactive** in long dialogues: they do not deliberately shape the interaction toward a long-term goal. This is most visible in subjective, high-stakes domains — **psychotherapy**, **persuasion**, **legal advocacy** — where an agent must anticipate how the user's state will evolve, track context across hundreds of turns, and decide *what to address and when*.
 
-Prompting and token-level RL fine-tuning leave the strategy *implicit* and drift on long horizons. Expert-designed planners add structure but are costly to engineer. Recent hierarchical RL methods learn free-form plans from task reward alone, but struggle in domains with no automatic verifier and under-represented critical situations (e.g., a client in acute crisis). The decision structure is therefore either **absent**, **hand-specified**, or **learned from unreliable rewards**.
+Prior work takes one of three routes. Prompting and token-level RL fine-tuning leave the strategy *implicit* and drift on long horizons. Expert-designed planners add explicit structure but are costly to engineer. Recent hierarchical RL methods learn free-form plans from task reward alone, but struggle in domains with no automatic verifier and under-represented critical situations (e.g., a client in acute crisis). The decision structure is therefore either **absent**, **hand-specified**, or **learned from unreliable rewards**.
+
+<figure class="topas-fig">
+  <img src="{{ '/images/projects/topas-figure2-positioning.png' | relative_url }}"
+       alt="Positioning TOPAS in the literature of long-horizon dialogue planning with LLMs. Implicit-strategy methods (prompting, RL fine-tuning) leave planning to the dialogue LLM. Explicit, handcrafted methods add a planner over a hand-designed MDP. Explicit, learned methods generate free-form subgoals end-to-end. TOPAS instead extracts a hierarchical MDP, a memory ontology, and a user-state space from domain textbooks, and trains planner and memory-retrieval policies with offline RL.">
+  <figcaption>Positioning TOPAS in the long-horizon dialogue-planning literature. Rather than leaving strategy implicit or hand-designing / end-to-end learning it, TOPAS <em>extracts</em> the decision structure from domain textbooks.</figcaption>
+</figure>
 
 Key idea
 ------
@@ -59,8 +65,8 @@ Learning then shifts from *discovering which strategies exist* to *learning when
 
 <figure class="topas-fig">
   <img src="{{ '/images/projects/topas-figure5-cbt-structure.png' | relative_url }}"
-       alt="Example of the symbolic planning substrate TOPAS extracts for the Cognitive Behavioural Therapy (CBT) domain: options and primitive actions, option-level reward rubrics, planner state space, memory ontology, and user simulator state dimensions.">
-  <figcaption>The symbolic planning substrate TOPAS extracts for Cognitive Behavioural Therapy — options (e.g., *cognitive restructuring*, *core-belief restructuring*), their primitive techniques, reward rubrics, planner state dimensions, a memory ontology, and the user-state schema.</figcaption>
+       alt="Example of the symbolic planning substrate TOPAS extracts for the Cognitive Behavioural Therapy (CBT) domain: options (e.g., cognitive restructuring, core-belief restructuring) and their primitive techniques; option-level reward rubrics with success / progress / failure criteria; a planner state space with dimensions such as belief conviction, cognitive distortions, therapeutic alliance, and patient engagement; a memory ontology linking patient, automatic thoughts, core beliefs, life events, and mood; and a user simulator with static and dynamic state dimensions.">
+  <figcaption>The symbolic planning substrate TOPAS extracts for Cognitive Behavioural Therapy — options, primitive techniques, reward rubrics, planner state dimensions, a memory ontology, and the user-state schema.</figcaption>
 </figure>
 
 Approach
@@ -79,8 +85,8 @@ TOPAS was evaluated on three benchmarks: **cognitive behavioural therapy (CBT) c
 
 <figure class="topas-fig">
   <img src="{{ '/images/projects/topas-figure1-results.png' | relative_url }}"
-       alt="TOPAS results: (a) goal success vs. planning horizon up to 200 turns, (b) trainable parameters vs. training time showing TOPAS with ~100x fewer parameters, (c) clinician-rated CTRS scores where TOPAS scores highest.">
-  <figcaption>TOPAS sustains its goal-success advantage over 200-turn sessions (a), using ~0.3% of the trainable parameters of token-level RL baselines and training 3–7× faster (b), and receives the highest clinician-rated CTRS scores in a user study (c).</figcaption>
+       alt="TOPAS results: (a) goal success (CTRS score) vs. planning horizon up to 200 turns — TOPAS stays high while baselines degrade or stay low; (b) trainable parameters vs. training time — TOPAS uses ~0.02 billion parameters at ~2 hours, versus 8 billion and 6–14+ hours for baselines; (c) clinician-rated CTRS bar chart where TOPAS scores highest at 3.80.">
+  <figcaption>TOPAS sustains its goal-success advantage over 200-turn sessions (a), uses ~0.3% of the trainable parameters of token-level RL baselines and trains 3–7× faster (b), and receives the highest clinician-rated CTRS scores in a user study (c).</figcaption>
 </figure>
 
 - **+24.8% goal success** on counselling and **+3.7%** on persuasion over the state-of-the-art baseline, with head-to-head wins against three of four baselines in legal advocacy.
